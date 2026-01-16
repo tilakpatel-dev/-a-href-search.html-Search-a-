@@ -1,0 +1,65 @@
+search.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Site Search</h1>
+    <p>Search this website</p>
+  </header>
+
+  <main>
+    <section>
+      <input
+        type="text"
+        id="query"
+        placeholder="Search pages or games..."
+      >
+      <button onclick="search()">Search</button>
+
+      <ul id="results"></ul>
+    </section>
+
+    <a href="index.html">← Back to Home</a>
+  </main>
+
+  <script>
+    const pages = [
+      { name: "Home", url: "index.html", keywords: "home main website" },
+      { name: "Game Hub", url: "game-hub.html", keywords: "games play hub" },
+      { name: "Guessing Game", url: "guess.html", keywords: "number guessing game" },
+      { name: "Clicker Game", url: "clicker.html", keywords: "click clicker counter" },
+      { name: "Math Game", url: "math.html", keywords: "math addition challenge" }
+    ];
+
+    function search() {
+      const q = document.getElementById("query").value.toLowerCase();
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+
+      pages.forEach(page => {
+        if (
+          page.name.toLowerCase().includes(q) ||
+          page.keywords.includes(q)
+        ) {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = page.url;
+          a.textContent = page.name;
+          li.appendChild(a);
+          results.appendChild(li);
+        }
+      });
+
+      if (results.innerHTML === "") {
+        results.innerHTML = "<li>No results found</li>";
+      }
+    }
+  </script>
+</body>
+</html>
